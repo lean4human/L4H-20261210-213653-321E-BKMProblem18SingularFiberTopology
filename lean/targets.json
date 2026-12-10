@@ -24,6 +24,30 @@
           "value": "这一分类确定了有理 Benenti 约化在非实分离坐标区域内非紧奇异纤维的全局拓扑，给出两个拓扑分支及其交点。"
         }
       },
+      "review": {
+        "boundary_cases": "The real axis and zero eigenvalue lie outside the separated domain. In the original coordinates the strict discriminant inequality implies positivity of the second base coordinate, so the pole along its zero set is excluded. No additional level cut or restriction to a connected component appears.",
+        "correspondence": {
+          "conclusion": "The whole fiber in the stated open phase domain has its subspace topology. The asserted homeomorphism takes it to the union of the two complex coordinate axes and sends the chosen critical point to the origin.",
+          "correspondence": "The frozen target parametrizes every admissible polynomial by its five real roots, takes every real momentum value, selects every phase point on its fiber, and uses failure of surjectivity of the real derivative as the rank condition.",
+          "definitions": "The real cotangent bundle above the strictly negative discriminant region has global real smooth coordinates given by the upper half plane eigenvalue and its paired complex momentum. The two real components of the separated equation give the original momentum map in those coordinates.",
+          "hypotheses": "Section 4.1 fixes two degrees of freedom and the signs of the kinetic and potential terms. Section 4.3 specializes to the identity polynomial in the denominator and takes a monic quintic with five distinct real roots and strictly positive constant term.",
+          "reviewer": "site-review-IZCixMex5jZnOLPTw-v9MGjjP_uvyJvXOIa9H8fCXOA",
+          "scope": "The first sentence asks for an individual singular fiber topology. The second sentence independently asks about degeneration in a family of nearby regular fibers. The second question is recorded at the same paper location as a separate source item.",
+          "source_statement": "The first sentence of Problem 18 on page 32 of arXiv version 2611.39065v1 asks for the topology of the singular fibers containing the critical points from Problem 17. The frozen proposition gives a pointed global classification of those fibers."
+        },
+        "dependencies": "The source comparison uses Section 4.1 for the companion matrix and kinetic integrals, Proposition 3.3 for the separated relation, and Section 4.3 for the rational potential and phase domain. The target conditions on criticality directly and requires no prior enumeration from Problem 17.",
+        "domains": "The source starts with a real cotangent bundle on the negative discriminant base. In separated variables the first coordinate lies in the open upper half plane and the second coordinate ranges over all complex numbers. The momentum coordinates remain real.",
+        "evidence": {
+          "audit_sha256": "d30f8548f36aca01417d26e1c5c4a481c1bc4ce7ee3632a364d014406271ebf6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7e0e438c6b1de906ce5aab4b0d8a5e05ecd37b577572795f3de983647560e853"
+        },
+        "nonvacuity": "The accompanying scope audit gives an admissible quintic with three negative roots and two positive roots, and produces a nonreal double root of its separation polynomial at a real momentum value. That root paired with zero separated momentum gives a critical point.",
+        "preparer": "site-publication-f76ac6173f874b11cd4d606649d61cdb096f25ed",
+        "reviewer": "site-review-IZCixMex5jZnOLPTw-v9MGjjP_uvyJvXOIa9H8fCXOA",
+        "source_sha256": "f8e133c283adaad3b92c98c0b671817a974237e9296e6b1dc1221cf01a9c1ba8",
+        "target_digest": "5e83038175e43b62456c97237fd5c4c039cc27d33bc053f0a7b1db2fb18cfb61"
+      },
       "source": {
         "authors": [
           "Alexey V. Bolsinov",
@@ -36,7 +60,7 @@
         "revision": "f76ac6173f874b11cd4d606649d61cdb096f25ed",
         "sha256": "f8e133c283adaad3b92c98c0b671817a974237e9296e6b1dc1221cf01a9c1ba8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5e83038175e43b62456c97237fd5c4c039cc27d33bc053f0a7b1db2fb18cfb61"
     }
   }
