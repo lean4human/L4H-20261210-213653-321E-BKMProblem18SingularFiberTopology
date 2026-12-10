@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the two-degree-of-freedom system of Section 4.3 with $N=2$, $n=d=1$ and $m(\\lambda)=\\lambda$. Let $c$ be a real monic quintic with five distinct real roots and $c(0)>0$.",
+      "id": "polynomial-hypotheses",
+      "lean_fragment": "  ∀ roots : Fin 5 → ℝ,\n    Function.Injective roots →\n    (0 : ℝ) < Finset.prod Finset.univ (fun i : Fin 5 => -(roots i)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The base domain is $U=\\{(w,z)\\in\\mathbb R^2:w^2-4z<0\\}$ and the real phase space is $T^*U$. Write $p_w,p_z$ for the real cotangent coordinates.",
+      "id": "phase-domain",
+      "lean_fragment": "      let fiber := {phase : ℂ × ℂ // 0 < phase.1.im ∧ momentum phase = value}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set\n$$\nM=\\begin{pmatrix}-w&1\\\\-z&0\\end{pmatrix},\\qquad\nc(M)M^{-1}=g_1 M+g_2 I.\n$$\nHere $z>0$ on $U$. The momentum map is $\\Phi=(h,f)=(h_0+g_1,f_0-g_2)$, with\n$$\nh_0=\\frac{2p_wp_z+wp_z^2}{2},\\qquad\nf_0=\\frac{-p_w^2-2wp_wp_z+(z-w^2)p_z^2}{2}.\n$$\nA point $x_*$ is critical when $\\operatorname{rank}d\\Phi_{x_*}<2$.\n\nEquivalently, put $\\lambda=(-w+i\\sqrt{4z-w^2})/2$ and $p=-p_w+\\bar\\lambda p_z$. These give real smooth coordinates $(\\lambda,p)$ on $\\mathbb H\\times\\mathbb C$, where $\\mathbb H=\\{\\lambda\\in\\mathbb C:\\operatorname{Im}\\lambda>0\\}$. The map is defined by $\\lambda h-f=p^2/2+c(\\lambda)/\\lambda$, with $h,f\\in\\mathbb R$. Write $R=p^2/2+c(\\lambda)/\\lambda$. Then $h=\\operatorname{Im}R/\\operatorname{Im}\\lambda$ and $f=(\\operatorname{Re}\\lambda)h-\\operatorname{Re}R$. Every fiber carries the subspace topology.",
+      "id": "momentum-map",
+      "lean_fragment": "    let momentum : ℂ × ℂ → ℝ × ℝ := fun phase =>\n      let eigenvalue := phase.1\n      let numerator : ℂ :=\n        Finset.prod Finset.univ (fun i : Fin 5 => eigenvalue - (roots i : ℂ))\n      let separationValue := phase.2 ^ 2 / 2 + numerator / eigenvalue\n      let h := separationValue.im / eigenvalue.im\n      (h, eigenvalue.re * h - separationValue.re)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A point $x_*$ is critical when $\\operatorname{rank}d\\Phi_{x_*}<2$.",
+      "id": "critical-point",
+      "lean_fragment": "      ∀ x : fiber,\n        (¬ Function.Surjective (fderiv ℝ momentum x.val)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every admissible $c$ and every such critical point $x_*$, show that the full fiber $\\Phi^{-1}(\\Phi(x_*))$ in this phase domain is homeomorphic to two real planes joined at a single point. The homeomorphism sends $x_*$ to their common point. Equivalently, use the model $(\\mathbb C\\times\\{0\\})\\cup(\\{0\\}\\times\\mathbb C)$ with its subspace topology.",
+      "id": "pointed-full-fiber",
+      "lean_fragment": "    ∀ value : ℝ × ℝ,\n      let fiber := {phase : ℂ × ℂ // 0 < phase.1.im ∧ momentum phase = value}\n      ∀ x : fiber,\n        (¬ Function.Surjective (fderiv ℝ momentum x.val)) →\n        ∃ equivalence : Homeomorph fiber\n          {point : ℂ × ℂ // point.1 = 0 ∨ point.2 = 0},\n          (equivalence x).val = (0, 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f76ac6173f874b11cd4d606649d61cdb096f25ed",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the first question as a pointed homeomorphism. For each allowed quintic and each critical point, the whole fiber is homeomorphic to two real planes joined at a single point, with the chosen critical point sent to their intersection.",
+      "credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev, and Vladimir S. Matveev posed the topology question in the first sentence of Problem 18 in Section 4.3 of their November 2026 preprint. The candidate classification comes from the independent written derivation prepared for this import.",
+      "motivation": "The complex separation region of this rational Benenti system contains noncompact singular fibers. Determining the topology of each entire critical fiber explains how its two branches meet inside that region.",
+      "statement": "Describe the topology of the singular fibers containing critical points of the momentum map $\\Phi=(h,f)$ in the region $w^2-4z<0$ from Problem 17.\n\nFor every admissible $c$ and every such critical point $x_*$, show that the full fiber $\\Phi^{-1}(\\Phi(x_*))$ in this phase domain is homeomorphic to two real planes joined at a single point. The homeomorphism sends $x_*$ to their common point. Equivalently, use the model $(\\mathbb C\\times\\{0\\})\\cup(\\{0\\}\\times\\mathbb C)$ with its subspace topology.",
+      "title": "Topology of the Singular Fibers in Bolsinov–Konyaev–Matveev Problem 18"
+    },
+    "zh": {
+      "contribution": "冻结命题将第一问表述为带指定点的同胚。对每个满足条件的五次多项式及每个相应临界点，整个纤维同胚于在一点相粘合的两个实平面，并将该临界点送到两平面的交点。",
+      "credit": "Alexey V. Bolsinov、Andrey Yu. Konyaev 和 Vladimir S. Matveev 在二〇二六年十一月预印本第 4.3 节第 18 题第一句提出拓扑问题。题面的具体分类来自本次录题所附的独立书面推导。",
+      "motivation": "这一有理 Benenti 系统的非实分离区域中存在非紧奇异纤维。确定每条完整临界纤维的拓扑，可以说明纤维的两张分支在该区域内怎样相接。",
+      "statement": "描述第 17 题中动量映射 $\\Phi=(h,f)$ 在区域 $w^2-4z<0$ 上包含临界点的奇异纤维的拓扑。\n\n对每个满足假设的 $c$ 和每个这样的临界点 $x_*$，证明该相空间内的整个纤维 $\\Phi^{-1}(\\Phi(x_*))$ 同胚于在一点相粘合的两个实平面，且同胚将 $x_*$ 送到两平面的公共点。等价地，取带子空间拓扑的模型 $(\\mathbb C\\times\\{0\\})\\cup(\\{0\\}\\times\\mathbb C)$。",
+      "title": "Bolsinov、Konyaev 与 Matveev 第 18 题的奇异纤维拓扑"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-213653-321E-BKMProblem18SingularFiberTopology",
+  "review_scope": {
+    "boundary_cases": "The real axis and zero eigenvalue lie outside the separated domain. In the original coordinates the strict discriminant inequality implies positivity of the second base coordinate, so the pole along its zero set is excluded. No additional level cut or restriction to a connected component appears.",
+    "correspondence": {
+      "conclusion": "The whole fiber in the stated open phase domain has its subspace topology. The asserted homeomorphism takes it to the union of the two complex coordinate axes and sends the chosen critical point to the origin.",
+      "correspondence": "The frozen target parametrizes every admissible polynomial by its five real roots, takes every real momentum value, selects every phase point on its fiber, and uses failure of surjectivity of the real derivative as the rank condition.",
+      "definitions": "The real cotangent bundle above the strictly negative discriminant region has global real smooth coordinates given by the upper half plane eigenvalue and its paired complex momentum. The two real components of the separated equation give the original momentum map in those coordinates.",
+      "hypotheses": "Section 4.1 fixes two degrees of freedom and the signs of the kinetic and potential terms. Section 4.3 specializes to the identity polynomial in the denominator and takes a monic quintic with five distinct real roots and strictly positive constant term.",
+      "reviewer": "site-review-IZCixMex5jZnOLPTw-v9MGjjP_uvyJvXOIa9H8fCXOA",
+      "scope": "The first sentence asks for an individual singular fiber topology. The second sentence independently asks about degeneration in a family of nearby regular fibers. The second question is recorded at the same paper location as a separate source item.",
+      "source_statement": "The first sentence of Problem 18 on page 32 of arXiv version 2611.39065v1 asks for the topology of the singular fibers containing the critical points from Problem 17. The frozen proposition gives a pointed global classification of those fibers."
+    },
+    "dependencies": "The source comparison uses Section 4.1 for the companion matrix and kinetic integrals, Proposition 3.3 for the separated relation, and Section 4.3 for the rational potential and phase domain. The target conditions on criticality directly and requires no prior enumeration from Problem 17.",
+    "domains": "The source starts with a real cotangent bundle on the negative discriminant base. In separated variables the first coordinate lies in the open upper half plane and the second coordinate ranges over all complex numbers. The momentum coordinates remain real.",
+    "nonvacuity": "The accompanying scope audit gives an admissible quintic with three negative roots and two positive roots, and produces a nonreal double root of its separation polynomial at a real momentum value. That root paired with zero separated momentum gives a critical point.",
+    "preparer": "site-publication-f76ac6173f874b11cd4d606649d61cdb096f25ed",
+    "reviewer": "site-review-IZCixMex5jZnOLPTw-v9MGjjP_uvyJvXOIa9H8fCXOA",
+    "source_sha256": "f8e133c283adaad3b92c98c0b671817a974237e9296e6b1dc1221cf01a9c1ba8",
+    "target_digest": "5e83038175e43b62456c97237fd5c4c039cc27d33bc053f0a7b1db2fb18cfb61"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey V. Bolsinov",
+      "Andrey Yu. Konyaev",
+      "Vladimir S. Matveev"
+    ],
+    "locator": "Section 4.3, page 32, Problem 18, first sentence, with the domain and critical points of Problem 17",
+    "path": "README.md",
+    "prior_credit": "Bolsinov, Konyaev and Matveev posed this question in the cited version. The explicit topological classification comes from an independent derivation for this import.",
+    "revision": "f76ac6173f874b11cd4d606649d61cdb096f25ed",
+    "sha256": "f8e133c283adaad3b92c98c0b671817a974237e9296e6b1dc1221cf01a9c1ba8"
+  },
+  "source_digest": "f8e133c283adaad3b92c98c0b671817a974237e9296e6b1dc1221cf01a9c1ba8",
+  "sources": {
+    "README.md": {
+      "sha256": "f8e133c283adaad3b92c98c0b671817a974237e9296e6b1dc1221cf01a9c1ba8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n  ∀ roots : Fin 5 → ℝ,\n    Function.Injective roots →\n    (0 : ℝ) < Finset.prod Finset.univ (fun i : Fin 5 => -(roots i)) →\n    let momentum : ℂ × ℂ → ℝ × ℝ := fun phase =>\n      let eigenvalue := phase.1\n      let numerator : ℂ :=\n        Finset.prod Finset.univ (fun i : Fin 5 => eigenvalue - (roots i : ℂ))\n      let separationValue := phase.2 ^ 2 / 2 + numerator / eigenvalue\n      let h := separationValue.im / eigenvalue.im\n      (h, eigenvalue.re * h - separationValue.re)\n    ∀ value : ℝ × ℝ,\n      let fiber := {phase : ℂ × ℂ // 0 < phase.1.im ∧ momentum phase = value}\n      ∀ x : fiber,\n        (¬ Function.Surjective (fderiv ℝ momentum x.val)) →\n        ∃ equivalence : Homeomorph fiber\n          {point : ℂ × ℂ // point.1 = 0 ∨ point.2 = 0},\n          (equivalence x).val = (0, 0)\n)\n",
+    "state": "preparing",
+    "target_digest": "5e83038175e43b62456c97237fd5c4c039cc27d33bc053f0a7b1db2fb18cfb61"
+  },
+  "target_id": "proposition"
+}
