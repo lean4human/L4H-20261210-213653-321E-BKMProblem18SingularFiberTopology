@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-213653-321E-BKMProblem18SingularFiberTopology",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Describe the topology of the singular fibers containing critical points of the momentum map $\\Phi=(h,f)$ in the region $w^2-4z<0$ from Problem 17.\n\nFor every admissible $c$ and every such critical point $x_*$, show that the full fiber $\\Phi^{-1}(\\Phi(x_*))$ in this phase domain is homeomorphic to two real planes joined at a single point. The homeomorphism sends $x_*$ to their common point. Equivalently, use the model $(\\mathbb C\\times\\{0\\})\\cup(\\{0\\}\\times\\mathbb C)$ with its subspace topology.",
+          "title": "Topology of the Singular Fibers in Bolsinov–Konyaev–Matveev Problem 18",
+          "value": "The classification determines the global topology of the noncompact singular fibers in the nonreal separation region of the rational Benenti reduction. It identifies both topological branches and the point where they meet."
+        },
+        "zh": {
+          "statement": "描述第 17 题中动量映射 $\\Phi=(h,f)$ 在区域 $w^2-4z<0$ 上包含临界点的奇异纤维的拓扑。\n\n对每个满足假设的 $c$ 和每个这样的临界点 $x_*$，证明该相空间内的整个纤维 $\\Phi^{-1}(\\Phi(x_*))$ 同胚于在一点相粘合的两个实平面，且同胚将 $x_*$ 送到两平面的公共点。等价地，取带子空间拓扑的模型 $(\\mathbb C\\times\\{0\\})\\cup(\\{0\\}\\times\\mathbb C)$。",
+          "title": "Bolsinov、Konyaev 与 Matveev 第 18 题的奇异纤维拓扑",
+          "value": "这一分类确定了有理 Benenti 约化在非实分离坐标区域内非紧奇异纤维的全局拓扑，给出两个拓扑分支及其交点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexey V. Bolsinov",
+          "Andrey Yu. Konyaev",
+          "Vladimir S. Matveev"
+        ],
+        "locator": "Section 4.3, page 32, Problem 18, first sentence, with the domain and critical points of Problem 17",
+        "path": "README.md",
+        "prior_credit": "Bolsinov, Konyaev and Matveev posed this question in the cited version. The explicit topological classification comes from an independent derivation for this import.",
+        "revision": "f76ac6173f874b11cd4d606649d61cdb096f25ed",
+        "sha256": "f8e133c283adaad3b92c98c0b671817a974237e9296e6b1dc1221cf01a9c1ba8"
+      },
+      "state": "preparing",
+      "target_digest": "5e83038175e43b62456c97237fd5c4c039cc27d33bc053f0a7b1db2fb18cfb61"
+    }
+  }
 }
