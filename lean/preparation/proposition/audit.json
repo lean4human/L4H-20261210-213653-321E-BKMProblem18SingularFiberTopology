@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Injectivity excludes repeated roots. Strict positivity of the constant coefficient excludes zero roots and retains the sign condition without replacing it by mere nonzero value.",
+      "clause": "polynomial-hypotheses",
+      "conclusion": "Every admissible source polynomial contributes the same full fiber obligation for each of its critical points. Reordering the roots leaves the product and the obligation invariant.",
+      "definitions": "The complex numerator later in the target is the product of the five monic linear factors. Evaluation at zero is the product of the negatives of the five real roots.",
+      "dependencies": "The degree convention and monicity come from Section 4.1 and the real root and constant coefficient conditions come from Section 4.3. The general reconstruction normalization in Section 3 is separate from the momentum system asked about in Section 4.3.",
+      "hypotheses": "The polynomial is monic of degree five, the roots are real and pairwise distinct, and the real constant coefficient is strictly positive. These are the assumptions of the rational case in Sections 4.1 and 4.3.",
+      "nonvacuity": "The five roots negative three, negative two, negative one, five halves and seven halves are distinct and give positive constant term one hundred five halves.",
+      "quantifiers": "Lean ranges over all maps from the five element index type to the real numbers and assumes injectivity. Each admissible source polynomial has an enumeration of its five real roots.",
+      "scope_and_credit": "These polynomial assumptions are from the rational example of Bolsinov, Konyaev, and Matveev. The finite indexing is the formal representation of the same allowed polynomials.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict inequality excludes the repeated eigenvalue boundary and the pole. An ambient formula on all pairs of complex numbers agrees with the smooth source map on this open domain.",
+      "clause": "phase-domain",
+      "conclusion": "The subtype of phases with positive imaginary part and the specified momentum equality represents the whole fiber of the source map on its stated phase domain.",
+      "definitions": "The chosen eigenvalue has positive imaginary part. Its real part and squared modulus recover the two base coordinates. The complex cotangent coordinate recovers the two real cotangent momenta because the imaginary part of the eigenvalue is nonzero.",
+      "dependencies": "The companion matrix and its eigenvalues are given in Section 4.1. The two problems share the negative discriminant region and the pole exclusion on page 32.",
+      "hypotheses": "The strict negative discriminant specifies the base region and the cotangent coordinates run over the full real cotangent plane over every base point.",
+      "nonvacuity": "The base point with first coordinate zero and second coordinate one lies in the phase domain. It corresponds to the eigenvalue with real part zero and imaginary part one, for which all complex momentum choices are allowed.",
+      "quantifiers": "Each fiber contains every phase point in the separated domain at its specified real momentum value. The upper half plane condition applies to all points of the fiber.",
+      "scope_and_credit": "The real phase domain is inherited from Problem 17 in the paper. Choosing the upper half plane representative identifies each conjugate pair once.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two divisions that could be singular outside the phase domain have nonzero denominators throughout it. At zero complex momentum only the kinetic term vanishes and the rational potential is still defined.",
+      "clause": "momentum-map",
+      "conclusion": "The target obtains the Hamiltonian from the imaginary part of the separated right hand side divided by the imaginary part of the eigenvalue. Subtracting the real part of the right hand side from the product of the real eigenvalue part and the Hamiltonian yields the second integral.",
+      "definitions": "The original map takes the Hamiltonian and second integral in that order. Their potential shifts are respectively plus the first coefficient and minus the second coefficient of the matrix potential. The separated right hand side is half the complex momentum squared plus the polynomial divided by the eigenvalue.",
+      "dependencies": "Proposition 3.3 gives the separated relation. In the real cotangent chart the kinetic factors give the square of the transformed momentum divided by two, and the matrix identity evaluated at the chosen eigenvalue gives the rational potential term.",
+      "hypotheses": "The rational case takes the denominator to be the identity polynomial. Positive imaginary part makes the eigenvalue and its imaginary part nonzero, so the separated equation determines both real components uniquely.",
+      "nonvacuity": "For the eigenvalue equal to the imaginary unit, zero complex momentum is allowed and the map gives a definite pair of real numbers for each allowed quintic.",
+      "quantifiers": "For every allowed quintic the same formula is used at all phases in the open separated region. Its two components determine a real momentum value for each phase.",
+      "scope_and_credit": "The map is the rational Benenti momentum map of the paper. The passage from the companion matrix and cotangent coordinates to the separated expression preserves the source map and its signs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The chosen point lies in an open domain, so the differential of the ambient expression and the differential of its restriction agree locally. Criticality of the momentum map is tested in the phase space.",
+      "clause": "critical-point",
+      "conclusion": "The critical point condition selects exactly which pointed fibers the claim addresses, with the chosen critical point entering the final homeomorphism equality.",
+      "definitions": "The derivative is real Fréchet differentiation of the momentum map in the real four dimensional phase chart. Failure of surjectivity is equivalent to rank less than two because the map takes values in a real plane.",
+      "dependencies": "Problem 18 refers to the critical points of Problem 17. A real smooth coordinate change preserves the rank of the differential, so classifying their fiber topology does not depend on having a separate list of critical values.",
+      "hypotheses": "The point already lies on the relevant fiber in the open half plane region. The separated formula is smooth there, so its real derivative measures the criticality of the source map.",
+      "nonvacuity": "The scope audit constructs a double root in the upper half plane of a separation polynomial at a real value. Zero separated momentum at that root gives a point where the real differential drops rank.",
+      "quantifiers": "At every real value the target ranges over every point of the corresponding fiber. The topology assertion is required whenever the real derivative at that point is not surjective.",
+      "scope_and_credit": "The rank condition follows the critical point question asked by the paper authors in Problem 17, and its use here is exactly the reference in the first sentence of Problem 18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The assertion uses all points of the fiber and both full coordinate planes. The domain is the stated open phase space, and the two modeled pieces meet at exactly the designated point.",
+      "clause": "pointed-full-fiber",
+      "conclusion": "The homeomorphism is the candidate answer to the global topology question. The equality on the image of the specified critical point requires exactly the common point of the two planes.",
+      "definitions": "The model is the subtype of pairs of complex numbers with at least one coordinate zero. With the subspace topology these are two real planes with a single common point.",
+      "dependencies": "The existing written derivation for the target uses the upper half plane quadratic factor and its conjugate, then glues the two full graphs along the specified point. The formal proof remains a separate obligation.",
+      "hypotheses": "The only restrictions on the chosen fiber and point are the rational system assumptions, membership in the open phase domain, equality to the chosen real momentum value, and criticality.",
+      "nonvacuity": "At the explicit critical level in the scope audit the separated fiber has two branches meeting at the critical point. The witness ensures the classification applies to an actual admissible fiber.",
+      "quantifiers": "For every admissible quintic, real value, and critical point on its fiber, the target asserts existence of a homeomorphism of the entire fiber sending that point to the origin.",
+      "scope_and_credit": "Bolsinov, Konyaev, and Matveev asked for the topology in the first sentence of Problem 18. The explicit pointed answer belongs to the independent derivation accompanying this import.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7e0e438c6b1de906ce5aab4b0d8a5e05ecd37b577572795f3de983647560e853",
+  "repository": "lean4human/L4H-20261210-213653-321E-BKMProblem18SingularFiberTopology",
+  "reviewer_operation": "site-review-IZCixMex5jZnOLPTw-v9MGjjP_uvyJvXOIa9H8fCXOA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first sentence of Problem 18 is accounted for by the polynomial conditions, the real phase domain in separated coordinates, the two components of the momentum map, the condition on every chosen critical point, and the pointed topology of its entire fiber. Problem 17 supplies the definition and location of the points. The second sentence of Problem 18 concerns nearby regular fibers as a family and is a distinct question on page 32. The frozen README identifies the first sentence and states the candidate topology explicitly. The Lean statement retains each assumption and the whole inverse image in the specified domain.",
+  "source_digest": "f8e133c283adaad3b92c98c0b671817a974237e9296e6b1dc1221cf01a9c1ba8",
+  "target_id": "proposition"
+}
